@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnderSamas | Guitarrista</title>
+
+    <style>
+        /* --- NUEVA PALETA DE COLORES (VERDE) --- */
+        :root {
+            --fondo: #050505;       /* Negro profundo */
+            --tarjeta: #121212;     /* Gris muy oscuro */
+            --acento: #10b981;      /* VERDE ESMERALDA VIBRANTE */
+            --texto-principal: #ffffff;
+            --texto-secundario: #a1a1aa;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--fondo);
+            color: var(--texto-principal);
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* --- 1. HERO SECTION (PORTADA) --- */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 95vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        @keyframes cinematicReveal {
+            0% { opacity: 0; transform: scale(1.15); filter: blur(5px); }
+            100% { opacity: 1; transform: scale(1); filter: blur(0px); }
+        }
+
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; z-index: 1;
+            /* Filtro verde sutil para integrar la imagen */
+            filter: brightness(0.6) contrast(1.1) sepia(20%) hue-rotate(100deg);
+            animation: cinematicReveal 2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        .overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, var(--fondo) 90%);
+            z-index: 2;
+        }
+
+        /* --- NAVEGACIÓN --- */
+        .top-nav {
+            position: absolute; top: 0; left: 0; width: 100%;
+            padding: 30px 50px; box-sizing: border-box;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 10;
+        }
+
+        .logo-box {
+            font-size: 1.5rem; font-weight: 900; color: white;
+            border: 2px solid white; padding: 10px 15px;
+            text-transform: uppercase; letter-spacing: 3px; transition: 0.3s;
+        }
+        .logo-box:hover { border-color: var(--acento); color: var(--acento); box-shadow: 0 0 15px var(--acento); }
+
+        .nav-links { display: flex; gap: 30px; }
+        @media (max-width: 768px) { .nav-links { display: none; } }
+
+        .nav-links a {
+            color: white; text-decoration: none; font-weight: 600;
+            text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--acento); }
+
+        /* --- TEXTO PRINCIPAL --- */
+        .hero-content { position: relative; z-index: 5; max-width: 900px; padding: 20px; }
+
+        .hero-title {
+            font-size: 5rem; font-weight: 900; margin: 0;
+            line-height: 1; letter-spacing: -3px;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem; margin-top: 20px;
+            color: var(--texto-secundario); font-weight: 300;
+            letter-spacing: 4px; text-transform: uppercase;
+            border-bottom: 2px solid var(--acento); /* Línea verde */
+            display: inline-block; padding-bottom: 10px;
+        }
+
+        /* --- CATEGORÍAS --- */
+        .hero-categories {
+            position: absolute; bottom: 50px; width: 100%;
+            display: flex; justify-content: center; gap: 60px; z-index: 10;
+        }
+        @media (max-width: 768px) {
+            .hero-title { font-size: 3rem; }
+            .hero-categories { display: none; }
+        }
+
+        .cat-item { text-align: center; cursor: pointer; transition: transform 0.3s; }
+        .cat-item:hover { transform: translateY(-5px); }
+        .cat-title { font-weight: 800; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; color: white; }
+        .cat-item:hover .cat-title { color: var(--acento); }
+        .cat-desc { font-size: 0.75rem; opacity: 0.7; margin-top: 5px; }
+
+
+        /* --- CONTENEDOR GENERAL --- */
+        .container { max-width: 950px; margin: auto; padding: 80px 20px; position: relative; z-index: 5; }
+
+        /* --- BIOGRAFÍA --- */
+        .about-box {
+            background: var(--tarjeta); padding: 50px;
+            border-radius: 12px; border-left: 5px solid var(--acento);
+            line-height: 1.9; font-size: 1.1rem; margin-bottom: 100px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+        h2 { font-size: 2.5rem; margin-bottom: 50px; text-align: center; letter-spacing: -1px; }
+        h2 span { color: var(--acento); }
+
+        /* --- SECCIÓN PROYECTOS --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .project-card {
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: var(--acento);
+            transform: scaleX(0);
+            transition: 0.4s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--acento);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.1);
+        }
+
+        .project-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .project-icon {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .project-card h3 {
+            margin: 0 0 10px 0;
+            color: var(--acento);
+            font-size: 1.4rem;
+        }
+
+        .project-card p {
+            font-size: 0.95rem;
+            color: var(--texto-secundario);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .project-tag {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--acento);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+
+        /* --- CALENDARIO  --- */
+        .timeline { display: grid; gap: 25px; }
+
+        .event-card {
+            background: linear-gradient(145deg, #1a1a1a, #111);
+            display: flex; align-items: center; padding: 25px 35px;
+            border-radius: 16px; border: 1px solid #333;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative; overflow: hidden;
+        }
+
+        /* Efecto Glow Verde al pasar el mouse */
+        .event-card:hover {
+            border-color: var(--acento);
+            transform: translateX(10px) scale(1.01);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.15); /* Sombra verde */
+        }
+
+        /* Caja de Fecha Estilizada */
+        .date-box {
+            background: #000; width: 75px; height: 80px;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            border-radius: 12px; flex-shrink: 0;
+            border: 1px solid #333;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+        }
+        .event-card:hover .date-box { border-color: var(--acento); color: var(--acento); }
+
+        .date-num { font-size: 2rem; font-weight: 900; color: white; line-height: 1; }
+        .date-month {
+            font-size: 0.75rem; font-weight: 800;
+            color: var(--acento); text-transform: uppercase;
+            margin-top: 5px; letter-spacing: 1px;
+        }
+
+        .event-details { margin-left: 30px; flex-grow: 1; }
+        .event-details h3 { margin: 0; font-size: 1.5rem; color: white; letter-spacing: -0.5px; }
+        .event-details p { margin: 8px 0 0; color: var(--texto-secundario); font-size: 0.95rem; display: flex; align-items: center; gap: 8px; }
+
+        /* Botón "Info" decorativo en el calendario */
+        .event-action {
+            width: 40px; height: 40px; border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--acento); font-size: 1.2rem;
+            transition: 0.3s;
+        }
+        .event-card:hover .event-action { background: var(--acento); color: black; }
+        @media (max-width: 600px) { .event-action { display: none; } } /* Ocultar en móviles */
+
+
+/* --- BOTONES DE CONTACTO  --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+        }
+
+        .social-btn {
+            padding: 25px;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            font-weight: 800;
+            border-radius: 12px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255,255,255,0.1);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Colores Base */
+        .fb-btn { background: #1877F2; }
+        .ig-btn { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .x-btn { background: #000; border: 1px solid #333; }
+        .wa-btn { background: #25D366; color: #075E54; } /* Texto oscuro para contraste */
+
+        /* Efectos Hover */
+        .social-btn:hover {
+            transform: translateY(-8px);
+            filter: brightness(1.2);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+        .fb-btn:hover { box-shadow: 0 10px 25px rgba(24, 119, 242, 0.5); }
+        .ig-btn:hover { box-shadow: 0 10px 25px rgba(220, 39, 67, 0.5); }
+        .x-btn:hover { box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2); border-color: #fff; }
+        .wa-btn:hover { box-shadow: 0 10px 25px rgba(37, 211, 102, 0.5); }
+
+        footer { text-align: center; padding: 100px 20px 60px; color: #555; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; }
+    </style>
+</head>
+<body>
+
+    <section class="hero-section">
+        <img src="Portada.jpg" alt="Guitarra en vivo" class="hero-bg">
+
+        <div class="overlay"></div>
+
+        <nav class="top-nav">
+            <div class="logo-box">ANDER</div>
+            <div class="nav-links">
+                <a href="#biografia">Biografía</a>
+                <a href="#agenda">Agenda</a>
+                <a href="#proyectos">Proyectos</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+            <div class="nav-links" style="gap: 15px; color: var(--acento);">
+                <span>⬤</span>
+            </div>
+        </nav>
+
+        <div class="hero-content">
+            <h1 class="hero-title">ANDER SAMAS</h1>
+            <p class="hero-subtitle">Guitarrista de Pasión</p>
+        </div>
+
+        <div class="hero-categories">
+            <div class="cat-item">
+                <div class="cat-title">Guitarrista</div>
+                <div class="cat-desc">Maranatha - Los Teques</div>
+            </div>
+            <div class="cat-item">
+                <div class="cat-title">Director en Composicion</div>
+                <div class="cat-desc">Proyecto Produccion</div>
+            </div>
+            <div class="cat-item">
+                <div class="cat-title">Broadcaster</div>
+                <div class="cat-desc">Operador de Transmisión</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+
+        <section id="biografia">
+            <div class="about-box">
+                <h3 style="color: var(--acento); text-transform: uppercase; letter-spacing: 2px; margin-top: 0;">Sobre Mí</h3>
+                <p>
+                    Hola, soy <strong>Ander Castillo</strong>. En el escenario y las redes me conocen como <strong>AnderSamas</strong>. Mi vida gira en torno a las seis cuerdas y la búsqueda constante de un sonido que conecte el cielo con la tierra.
+                </p>
+                <p>
+                    Soy guitarrista activo en <strong>Maranatha</strong>, donde he aprendido que la música es mucho más que técnica; es servicio, es atmósfera y es corazón. No pretendo presentarme como el mejor guitarrista del mundo ni el más veloz, pero sí como alguien que sigue su <strong>pasión</strong> inquebrantable por el instrumento.
+                </p>
+                <p>
+                    Mi filosofía es simple: avanzar siempre. Cada acorde, cada ensayo y cada servicio es una oportunidad para crecer. Actualmente estoy gestando el proyecto <strong>"Guitar Seccion"</strong>, un espacio soñado para compartir recursos, elevar el nivel técnico y crear comunidad entre músicos que, como yo, amamos este arte.
+                </p>
+            </div>
+        </section>
+
+        <section id="proyectos" style="margin-top: 100px;">
+            <h2>Mis <span>Proyectos</span></h2>
+
+            <div class="projects-grid">
+
+                <div class="project-card">
+                    <span class="project-tag">Streaming</span>
+                    <span class="project-icon">📡</span>
+                    <h3>Emisión de Servicios</h3>
+                    <p>Producción y transmisión en vivo de actividades eclesiásticas utilizando OBS Studio y TikTok Studio para un alcance multiplataforma.</p>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-tag">Contenido</span>
+                    <span class="project-icon">🎸</span>
+                    <h3>Grabación de Solos</h3>
+                    <p>Producción de videos para TikTok enfocados en solos de guitarra, optimizados con audio de alta fidelidad y edición dinámica.</p>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-tag">Innovación</span>
+                    <span class="project-icon">💬</span>
+                    <h3>Letras Automáticas</h3>
+                    <p>Implementación de sistemas de proyección de letras en tiempo real para mejorar la experiencia de adoración durante los servicios.</p>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-tag">Producción</span>
+                    <span class="project-icon">🎹</span>
+                    <h3>Creación de Multitracks</h3>
+                    <p>Diseño y secuenciación de pistas de apoyo (Multitracks) para fortalecer la instrumentación de diversas canciones en vivo.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="agenda">
+            <h2>Próximas <span>Fechas</span></h2>
+            <div class="timeline">
+
+                <div class="event-card">
+                    <div class="date-box">
+                        <span class="date-num">08</span>
+                        <span class="date-month">FEB</span>
+                    </div>
+                    <div class="event-details">
+                        <h3>Servicio Dominical</h3>
+                        <p><span>📍</span> Maranatha Los Teques | Guitarra Eléctrica</p>
+                    </div>
+                    <div class="event-action">➜</div>
+                </div>
+
+                <div class="event-card">
+                    <div class="date-box">
+                        <span class="date-num">14</span>
+                        <span class="date-month">FEB</span>
+                    </div>
+                    <div class="event-details">
+                        <h3>Servicio JEF (Jóvenes)</h3>
+                        <p><span>🔥</span> Los Teques | Noche de Adoración</p>
+                    </div>
+                    <div class="event-action">➜</div>
+                </div>
+
+                <div class="event-card">
+                    <div class="date-box">
+                        <span class="date-num">15</span>
+                        <span class="date-month">FEB</span>
+                    </div>
+                    <div class="event-details">
+                        <h3>Servicio Dominical</h3>
+                        <p><span>🎸</span> Maranatha Los Teques | Mañana de Servicio</p>
+                    </div>
+                    <div class="event-action">➜</div>
+                </div>
+
+            </div>
+        </section>
+
+<section id="contacto" style="margin-top: 100px;">
+            <h2>Contacto <span>Directo</span></h2>
+            <div class="contact-grid">
+                <a href="https://www.facebook.com/ander.lugo.5" class="social-btn fb-btn" target="_blank">Facebook</a>
+                <a href="https://www.instagram.com/ander_samas/" class="social-btn ig-btn" target="_blank">Instagram</a>
+                <a href="https://x.com/AnderSamas" class="social-btn x-btn" target="_blank">X (Twitter)</a>
+                <a href="https://wa.me/TUNUMERO" class="social-btn wa-btn" target="_blank">WhatsApp</a>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        &copy; 2026 AnderSamas<br>
+    </footer>
+
+</body>
+</html>
